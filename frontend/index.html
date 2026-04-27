@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BizCanvas — AI Startup Idea Validator</title>
+  <meta name="description" content="Validate your startup idea with AI. Get a Business Model Canvas, SWOT analysis, market size, and financial projections in seconds." />
+  <link rel="stylesheet" href="css/main.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     LANDING PAGE
+══════════════════════════════════════════════════════════ -->
+<div id="landingPage">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">
+      <div class="nav-icon">B</div>
+      BizCanvas
+    </div>
+    <div class="nav-right">
+      <div class="nav-status">
+        <div class="status-dot" id="statusDot"></div>
+        <span id="statusText">Connecting...</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Powered by Claude AI · Sonnet
+    </div>
+    <h1 class="hero-title">Validate your<br><span>startup idea</span><br>in 30 seconds.</h1>
+    <p class="hero-sub">Describe your idea. BizCanvas generates a complete Business Model Canvas, SWOT analysis, market sizing, and 3-year financial projection — instantly.</p>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-shell">
+    <div class="form-header">
+      <div class="form-title">Tell us about your startup idea</div>
+      <div class="form-sub">Takes about 2 minutes to fill in — AI does the rest</div>
+    </div>
+
+    <!-- Progress -->
+    <div class="step-progress">
+      <div class="step-item">
+        <div class="step-bar active" id="bar1"></div>
+        <div class="step-num">Basics</div>
+      </div>
+      <div class="step-item">
+        <div class="step-bar" id="bar2"></div>
+        <div class="step-num">Problem</div>
+      </div>
+      <div class="step-item">
+        <div class="step-bar" id="bar3"></div>
+        <div class="step-num">Business</div>
+      </div>
+      <div class="step-item">
+        <div class="step-bar" id="bar4"></div>
+        <div class="step-num">Review</div>
+      </div>
+    </div>
+
+    <!-- STEP 1: Basics -->
+    <div class="form-step active" id="step1">
+      <div class="step-heading">The basics</div>
+      <div class="step-desc">What is your startup called and what space does it operate in?</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="ideaName">Startup Name *</label>
+          <input class="form-input" id="ideaName" placeholder="e.g. MealMind, TrackFlow..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ideaIndustry">Industry *</label>
+          <input class="form-input" id="ideaIndustry" placeholder="e.g. FoodTech, EdTech, SaaS..." />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="ideaMarket">Primary Market</label>
+          <input class="form-input" id="ideaMarket" placeholder="e.g. India, USA, Global..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Stage</label>
+          <div class="radio-group">
+            <label class="radio-card selected" data-group="stage">
+              <input type="radio" name="stageType" value="Idea stage" checked />
+              <span class="radio-label">Idea stage</span>
+              <span class="radio-sub">Pre-product</span>
+            </label>
+            <label class="radio-card" data-group="stage">
+              <input type="radio" name="stageType" value="MVP built" />
+              <span class="radio-label">MVP built</span>
+              <span class="radio-sub">Early users</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: Problem -->
+    <div class="form-step" id="step2">
+      <div class="step-heading">Problem & Solution</div>
+      <div class="step-desc">What pain are you solving, and how does your product solve it?</div>
+      <div class="form-group">
+        <label class="form-label" for="ideaProblem">Problem you're solving *</label>
+        <textarea class="form-input" id="ideaProblem" placeholder="e.g. Urban professionals waste 30% of groceries because they don't plan meals — leading to poor nutrition and wasted money..."></textarea>
+        <div class="form-hint">Be specific — who feels this pain, how often, and what does it cost them?</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ideaSolution">Your solution *</label>
+        <textarea class="form-input" id="ideaSolution" placeholder="e.g. An AI app that generates personalised weekly meal plans, auto-builds the grocery list, and integrates with Blinkit for 1-tap ordering..."></textarea>
+      </div>
+    </div>
+
+    <!-- STEP 3: Business Model -->
+    <div class="form-step" id="step3">
+      <div class="step-heading">Business model</div>
+      <div class="step-desc">Who are your customers and how do you make money?</div>
+      <div class="form-group">
+        <label class="form-label" for="ideaAudience">Target audience</label>
+        <input class="form-input" id="ideaAudience" placeholder="e.g. Urban working professionals aged 25-40 in metro cities..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Revenue model</label>
+        <div class="radio-group">
+          <label class="radio-card selected" data-group="revenue">
+            <input type="radio" name="revenueType" value="Monthly subscription (SaaS)" checked />
+            <span class="radio-label">Subscription</span>
+            <span class="radio-sub">Recurring SaaS</span>
+          </label>
+          <label class="radio-card" data-group="revenue">
+            <input type="radio" name="revenueType" value="Marketplace / commission" />
+            <span class="radio-label">Marketplace</span>
+            <span class="radio-sub">Commission %</span>
+          </label>
+          <label class="radio-card" data-group="revenue">
+            <input type="radio" name="revenueType" value="One-time purchase" />
+            <span class="radio-label">One-time</span>
+            <span class="radio-sub">Transactional</span>
+          </label>
+          <label class="radio-card" data-group="revenue">
+            <input type="radio" name="revenueType" value="Freemium with paid upgrades" />
+            <span class="radio-label">Freemium</span>
+            <span class="radio-sub">Free + paid tiers</span>
+          </label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ideaRevenue">Custom revenue model (optional)</label>
+        <input class="form-input" id="ideaRevenue" placeholder="e.g. ₹299/mo subscription + grocery affiliate commission..." />
+        <div class="form-hint">Leave blank to use the selection above</div>
+      </div>
+    </div>
+
+    <!-- STEP 4: Review -->
+    <div class="form-step" id="step4">
+      <div class="step-heading">Review &amp; generate</div>
+      <div class="step-desc">Confirm your details and let Claude build your full business canvas.</div>
+      <div id="errorBox" class="error-box"></div>
+      <div style="background:var(--bg3);border-radius:var(--radius);padding:16px 18px;margin-bottom:16px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text3);margin-bottom:3px;">Startup Name</div><div style="font-size:13.5px;font-weight:600;" id="rev_name">—</div></div>
+          <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text3);margin-bottom:3px;">Industry</div><div style="font-size:13.5px;font-weight:600;" id="rev_industry">—</div></div>
+          <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text3);margin-bottom:3px;">Target Audience</div><div style="font-size:13px;color:var(--text2);" id="rev_audience">—</div></div>
+          <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text3);margin-bottom:3px;">Revenue Model</div><div style="font-size:13px;color:var(--text2);" id="rev_revenue">—</div></div>
+          <div style="grid-column:1/-1;"><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text3);margin-bottom:3px;">Problem</div><div style="font-size:13px;color:var(--text2);line-height:1.5;" id="rev_problem">—</div></div>
+          <div style="grid-column:1/-1;"><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text3);margin-bottom:3px;">Solution</div><div style="font-size:13px;color:var(--text2);line-height:1.5;" id="rev_solution">—</div></div>
+        </div>
+      </div>
+      <div style="background:var(--bg3);border-radius:var(--radius);padding:12px 16px;font-size:12px;color:var(--text2);line-height:1.6;">
+        ✦ Claude will generate: Business Model Canvas · SWOT Analysis · TAM/SAM/SOM · 3-Year Financial Projection · AI Validation Score
+      </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <span class="step-counter" id="stepCounter">Step 1 of 4</span>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-ghost" id="backBtn2" style="display:none;">← Back</button>
+        <button class="btn btn-ghost" id="backBtn3" style="display:none;">← Back</button>
+        <button class="btn btn-ghost" id="backBtn4" style="display:none;">← Back</button>
+        <button class="btn btn-primary" id="nextBtn1">Next →</button>
+        <button class="btn btn-primary" id="nextBtn2" style="display:none;">Next →</button>
+        <button class="btn btn-primary" id="nextBtn3" style="display:none;">Next →</button>
+        <button class="btn btn-primary" id="generateBtn" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Generate Canvas
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     RESULT PAGE
+══════════════════════════════════════════════════════════ -->
+<div id="resultPage" style="display:none;">
+
+  <!-- Result Nav -->
+  <nav class="result-nav">
+    <div class="result-nav-left">
+      <button class="back-btn" id="backToForm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        New idea
+      </button>
+      <div>
+        <div class="result-idea-name" id="resultIdeaName">Startup Name</div>
+        <div style="font-size:11px;color:var(--text3);" id="resultIndustry">Industry</div>
+      </div>
+    </div>
+    <div class="result-nav-right">
+      <button class="btn btn-ghost" id="newIdeaBtn">Try another idea</button>
+      <button class="export-btn" id="exportPdfBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export PDF
+      </button>
+    </div>
+  </nav>
+
+  <div class="result-body">
+
+    <!-- INSIGHT STRIP -->
+    <div class="insight-strip">
+      <div class="score-block">
+        <div class="score-num" id="insightScore">—</div>
+        <div class="score-out">out of 10</div>
+        <div class="score-verdict" id="insightVerdict">—</div>
+      </div>
+      <div class="insight-item">
+        <div class="insight-label">Top Risk</div>
+        <div class="insight-text" id="insightRisk">—</div>
+      </div>
+      <div class="insight-item">
+        <div class="insight-label">Top Opportunity</div>
+        <div class="insight-text" id="insightOpportunity">—</div>
+      </div>
+      <div class="insight-item">
+        <div class="insight-label">First Step This Week</div>
+        <div class="insight-text" id="insightFirstStep">—</div>
+        <div style="margin-top:8px;">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text3);margin-bottom:5px;">Similar Companies</div>
+          <div class="similar-row" id="similarCompanies"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- METRICS -->
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-label">Total Addressable Market</div>
+        <div class="metric-value" id="metTAM">—</div>
+        <div class="metric-sub">Global market size</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Serviceable Market</div>
+        <div class="metric-value" id="metSAM">—</div>
+        <div class="metric-sub">Your reachable segment</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Obtainable (3yr)</div>
+        <div class="metric-value" id="metSOM">—</div>
+        <div class="metric-sub">Realistic capture</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Break-Even</div>
+        <div class="metric-value" id="metBreakEven">—</div>
+        <div class="metric-sub">From launch</div>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="bmc">Business Model Canvas</button>
+      <button class="tab-btn" data-tab="swot">SWOT Analysis</button>
+      <button class="tab-btn" data-tab="market">Market Size</button>
+      <button class="tab-btn" data-tab="financials">Financials</button>
+    </div>
+
+    <!-- TAB: BMC -->
+    <div class="tab-panel active" id="tab_bmc">
+      <div class="bmc-wrap">
+        <div class="bmc-row1">
+          <div class="bmc-cell" id="bmc_kp"><div class="bmc-cell-title">Key Partners</div></div>
+          <div class="bmc-cell" id="bmc_ka"><div class="bmc-cell-title">Key Activities</div></div>
+          <div class="bmc-cell vp" id="bmc_vp" style="grid-row:1/3;"><div class="bmc-cell-title">Value Propositions</div></div>
+          <div class="bmc-cell" id="bmc_cr"><div class="bmc-cell-title">Customer Relationships</div></div>
+          <div class="bmc-cell cs" id="bmc_cs" style="grid-row:1/3;"><div class="bmc-cell-title">Customer Segments</div></div>
+        </div>
+        <div class="bmc-row1">
+          <div class="bmc-cell" id="bmc_kr"><div class="bmc-cell-title">Key Resources</div></div>
+          <div class="bmc-cell" id="bmc_ch"><div class="bmc-cell-title">Channels</div></div>
+        </div>
+        <div class="bmc-row2">
+          <div class="bmc-cell cost" id="bmc_cost"><div class="bmc-cell-title">Cost Structure</div></div>
+          <div class="bmc-cell rev" id="bmc_rev"><div class="bmc-cell-title">Revenue Streams</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: SWOT -->
+    <div class="tab-panel" id="tab_swot">
+      <div class="swot-grid">
+        <div class="swot-card s" id="swot_s"></div>
+        <div class="swot-card w" id="swot_w"></div>
+        <div class="swot-card o" id="swot_o"></div>
+        <div class="swot-card t" id="swot_t"></div>
+      </div>
+    </div>
+
+    <!-- TAB: MARKET -->
+    <div class="tab-panel" id="tab_market">
+      <div class="market-wrap">
+        <div class="market-circles">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin-bottom:12px;">Market Size Visualization</div>
+          <div class="market-row">
+            <span class="market-label">TAM</span>
+            <div class="market-bar-bg"><div class="market-bar" id="tamBar" style="width:0%;"></div></div>
+            <span class="market-val" id="tamVal">—</span>
+          </div>
+          <div class="market-row">
+            <span class="market-label">SAM</span>
+            <div class="market-bar-bg"><div class="market-bar" id="samBar" style="width:0%;"></div></div>
+            <span class="market-val" id="samVal">—</span>
+          </div>
+          <div class="market-row">
+            <span class="market-label">SOM</span>
+            <div class="market-bar-bg"><div class="market-bar" id="somBar" style="width:0%;"></div></div>
+            <span class="market-val" id="somVal">—</span>
+          </div>
+        </div>
+        <div class="market-cards">
+          <div class="market-card tam">
+            <div class="market-card-top">
+              <span class="market-card-label" style="color:var(--blue-mid);">TAM — Total Addressable</span>
+              <span class="market-card-val" id="tamVal2">—</span>
+            </div>
+            <div class="market-card-desc" id="tamDesc">—</div>
+          </div>
+          <div class="market-card sam">
+            <div class="market-card-top">
+              <span class="market-card-label" style="color:var(--green-mid);">SAM — Serviceable</span>
+              <span class="market-card-val" id="samVal2">—</span>
+            </div>
+            <div class="market-card-desc" id="samDesc">—</div>
+          </div>
+          <div class="market-card som">
+            <div class="market-card-top">
+              <span class="market-card-label" style="color:var(--amber-mid);">SOM — Obtainable (3yr)</span>
+              <span class="market-card-val" id="somVal2">—</span>
+            </div>
+            <div class="market-card-desc" id="somDesc">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: FINANCIALS -->
+    <div class="tab-panel" id="tab_financials">
+      <div class="fin-wrap">
+        <div class="fin-chart-card">
+          <div class="fin-legend">
+            <div class="legend-item"><div class="legend-line" style="background:#166534;"></div>Revenue</div>
+            <div class="legend-item"><div class="legend-line" style="background:#991b1b;"></div>Costs</div>
+            <div class="legend-item"><div class="legend-line" style="background:#1d4ed8;border-top:2px dashed #1d4ed8;"></div>Profit/Loss</div>
+          </div>
+          <div class="fin-chart-wrap"><canvas id="finChart"></canvas></div>
+        </div>
+        <div class="fin-assumptions">
+          <div class="fin-assumptions-title">Key assumptions</div>
+          <div id="finAssumptions"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- LOADING OVERLAY -->
+<div id="loadingOverlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-title">Building your canvas...</div>
+  <div class="loading-steps">
+    <div class="loading-step" id="ls0"><div class="l-dot"></div>Analyzing your idea with Claude AI</div>
+    <div class="loading-step" id="ls1"><div class="l-dot"></div>Building Business Model Canvas</div>
+    <div class="loading-step" id="ls2"><div class="l-dot"></div>Running SWOT analysis</div>
+    <div class="loading-step" id="ls3"><div class="l-dot"></div>Estimating market size</div>
+    <div class="loading-step" id="ls4"><div class="l-dot"></div>Modeling 3-year financials</div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script type="module" src="js/app.js"></script>
+<script>
+// Show/hide nav buttons based on step
+(function() {
+  function syncNavBtns(step) {
+    const btns = { back: [2,3,4], next: [1,2,3], gen: [4] };
+    [1,2,3,4].forEach(s => {
+      const b = document.getElementById("backBtn" + s);
+      const n = document.getElementById("nextBtn" + s);
+      if (b) b.style.display = s === step && step > 1 ? "" : "none";
+      if (n) n.style.display = s === step && step < 4 ? "" : "none";
+    });
+    const g = document.getElementById("generateBtn");
+    if (g) g.style.display = step === 4 ? "" : "none";
+  }
+  ["nextBtn1","nextBtn2","nextBtn3"].forEach((id, i) => {
+    document.getElementById(id)?.addEventListener("click", () => syncNavBtns(i + 2));
+  });
+  ["backBtn2","backBtn3","backBtn4"].forEach((id, i) => {
+    document.getElementById(id)?.addEventListener("click", () => syncNavBtns(i + 1));
+  });
+  syncNavBtns(1);
+})();
+</script>
+</body>
+</html>
